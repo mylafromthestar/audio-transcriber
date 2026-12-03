@@ -1,0 +1,183 @@
+:root {
+  --paper: #f3f5f8;
+  --surface: #ffffff;
+  --ink: #14213d;
+  --ink-soft: #4a5876;
+  --cobalt: #2446e8;
+  --cobalt-dark: #1a34b8;
+  --mist: #d9dfea;
+  --error: #b3261e;
+}
+
+* { box-sizing: border-box; }
+
+html { color-scheme: light; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 5rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2.5rem, 8vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+h2 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+
+.lede {
+  margin: 0 0 2.5rem;
+  max-width: 34rem;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- Drop zone ---- */
+#drop {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 15rem;
+  padding: 2rem;
+  background: var(--surface);
+  border: 2px dashed var(--mist);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+#drop:hover,
+#drop.dragging { border-color: var(--cobalt); background: #f8f9ff; }
+
+#drop:focus-visible,
+button:focus-visible,
+#transcript:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+#drop.has-file { border-style: solid; border-color: var(--cobalt); }
+#drop.busy { cursor: progress; border-color: var(--cobalt); }
+
+.drop-title { margin: 1.25rem 0 0.25rem; font-size: 1.375rem; font-weight: 600; word-break: break-word; }
+.drop-hint { margin: 0; color: var(--ink-soft); }
+
+/* ---- Waveform ---- */
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 3rem;
+}
+
+.wave span {
+  display: block;
+  width: 5px;
+  height: var(--h);
+  background: var(--cobalt);
+  border-radius: 3px;
+  opacity: 0.35;
+  transform-origin: center;
+}
+
+#drop.has-file .wave span { opacity: 1; }
+
+#drop.busy .wave span {
+  opacity: 1;
+  animation: pulse 1s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1.15); }
+}
+
+/* ---- Buttons ---- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+button {
+  padding: 0.75rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.primary { background: var(--cobalt); color: #fff; }
+.primary:hover:not(:disabled) { background: var(--cobalt-dark); }
+
+.secondary { background: transparent; color: var(--cobalt); border-color: var(--cobalt); }
+.secondary:hover { background: #eaeeff; }
+
+.quiet { background: transparent; color: var(--ink-soft); }
+.quiet:hover { color: var(--ink); background: var(--mist); }
+
+/* ---- Status ---- */
+#status { min-height: 1.5rem; margin: 1rem 0 0; color: var(--ink-soft); }
+#status.error { color: var(--error); font-weight: 600; }
+
+/* ---- Transcript ---- */
+#result { margin-top: 3rem; }
+.result-head { display: flex; flex-direction: column; gap: 0.25rem; }
+.result-head .actions { margin-top: 0.5rem; }
+
+#transcript {
+  margin-top: 1.25rem;
+  padding: 2rem;
+  max-height: 32rem;
+  overflow-y: auto;
+  background: var(--surface);
+  border-left: 4px solid var(--cobalt);
+  border-radius: 0 6px 6px 0;
+  font-family: "Literata", Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  #drop.busy .wave span { animation: none; }
+  * { transition: none !important; }
+}
+
+@media (max-width: 30rem) {
+  main { padding-top: 2.5rem; }
+  #drop { padding: 1.5rem; }
+  #transcript { padding: 1.25rem; }
+}

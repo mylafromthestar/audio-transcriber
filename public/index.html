@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audio to text</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Audio to text</h1>
+      <p class="lede">Drop in an MP3, MP4 or M4A file and download the transcript as a .txt file. Files up to 25 MB.</p>
+    </header>
+
+    <section id="intake" aria-labelledby="intake-label">
+      <h2 id="intake-label" class="visually-hidden">Choose a file</h2>
+
+      <div id="drop" role="button" tabindex="0" aria-describedby="drop-hint">
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <p class="drop-title" id="drop-title">Drop a file here or choose one</p>
+        <p class="drop-hint" id="drop-hint">MP3, MP4 or M4A, up to 25 MB</p>
+        <input type="file" id="file" accept=".mp3,.mp4,.m4a,audio/mpeg,audio/mp4,audio/x-m4a,video/mp4" hidden>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="transcribe" class="primary" disabled>Transcribe</button>
+        <button type="button" id="clear" class="quiet" hidden>Remove file</button>
+      </div>
+
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="result" aria-labelledby="result-label" hidden>
+      <div class="result-head">
+        <h2 id="result-label">Transcript</h2>
+        <div class="actions">
+          <button type="button" id="download" class="primary">Download .txt</button>
+          <button type="button" id="copy" class="secondary">Copy text</button>
+          <button type="button" id="again" class="quiet">Transcribe another file</button>
+        </div>
+      </div>
+      <article id="transcript" tabindex="0"></article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
